@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdmitPro | College Admission Portal</title>
+<style>
+:root{--p:#7C3AED;--pt:#6D28D9;--lp:#EDE7FF;--bg:#F8F6FF;--card:#fff;--ink:#21163D;--mute:#625878;--line:#DDD3F5;--ok:#0F7A4F;--bad:#B42344;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pt:#C4B0FF;--lp:#2F2355;--bg:#140F24;--card:#1E1735;--ink:#F2EEFF;--mute:#B5ABD0;--line:#3A2E60;--ok:#5FD6A2;--bad:#FF8CA6;color-scheme:dark}}
+:root[data-theme=dark]{--pt:#C4B0FF;--lp:#2F2355;--bg:#140F24;--card:#1E1735;--ink:#F2EEFF;--mute:#B5ABD0;--line:#3A2E60;--ok:#5FD6A2;--bad:#FF8CA6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--p);background:var(--p);color:#fff;border-radius:8px;padding:8px 14px}
+button.alt{background:transparent;color:var(--pt)}button.bad{background:transparent;border-color:var(--bad);color:var(--bad)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+label{display:block;font-size:.85rem;color:var(--mute)}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:16px 10px}
+.brand{font:700 1.3rem Georgia,serif;color:var(--pt);padding:0 10px 14px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);margin-bottom:2px}
+nav button.on{background:var(--lp);color:var(--pt);font-weight:600}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+main{padding:20px;min-width:0}main>h1{margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.row>input,.row>select{width:auto;flex:1;min-width:140px}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pipe div{background:var(--lp);padding:14px 8px 14px 18px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);text-align:center;font-size:.8rem}
+.pipe b{display:block;font:700 1.7rem Georgia,serif;color:var(--pt)}.pipe div.hit{background:var(--p);color:#fff}.pipe div.hit b{color:#fff}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-size:.85rem}
+.tag{padding:2px 10px;border-radius:99px;background:var(--lp);font-size:.8rem}.Admitted{color:var(--ok)}.Rejected{color:var(--bad)}
+.thumb{display:block;max-width:100%;max-height:160px;border-radius:8px;margin:8px 0}
+.bar{height:10px;background:var(--p);border-radius:5px;margin:4px 0 12px}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;border-top:4px solid var(--line);padding-top:6px;font-size:.8rem;color:var(--mute)}.steps span.on{border-color:var(--p);color:var(--pt)}
+.auth{max-width:380px;margin:8vh auto;padding:0 16px}.auth label{margin-top:10px}.auth button{width:100%;margin-top:14px}
+#toast{position:fixed;bottom:16px;right:16px;left:16px;max-width:380px;margin-left:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;display:none}
+.letter{font-family:Georgia,serif;line-height:1.8}
+#menu{display:none}
+@media(max-width:760px){.app{display:block}aside{display:none}aside.open{display:block;border-bottom:1px solid var(--line)}#menu{display:block}.pipe{grid-template-columns:repeat(3,1fr)}header{padding:10px}main{padding:14px}}
+@media print{aside,header,.noprint,#toast{display:none!important}.app{display:block}body,.card{background:#fff;color:#000;border:0}:root,:root[data-theme]{--ink:#000;--mute:#333;--pt:#4C1D95}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="toast" role="status"></div>
+<script>
+const COURSES=["B.Tech Computer Science","B.Tech Electronics & Communication","B.Tech Mechanical Engineering","B.Tech Civil Engineering","MBA (Business Administration)","B.Sc Computer Science"];
+const STATUS=["Submitted","Under Review","Shortlisted","Merit List","Admitted","Rejected"];
+const DOCS=["Passport Size Photo","Signature","10th Marksheet","12th Marksheet","Transfer Certificate","Identity Proof"];
+const users=[{name:"Admin",email:"admin@admitpro.in",pass:"admin123",role:"admin"},{name:"Priya S",email:"priya@example.com",pass:"student123",role:"student"}];
+const students=[],apps=[],mails=[];
+let user=null,page="",sel=null,step=0,draft={},authMode="login",filt={q:"",status:"",course:"",date:""},merit={course:COURSES[0],seats:3,min:60};
+
+[["Priya S","Female","Chennai",92,89,0,0],["Arun K","Male","Madurai",85,81,0,1],["Meena R","Female","Coimbatore",95,93,0,2],["Karthik V","Male","Salem",72,68,2,0],["Divya M","Female","Trichy",88,91,1,3],["Imran A","Male","Chennai",79,84,4,4],["Sneha P","Female","Vellore",58,55,3,5],["John D","Male","Chennai",90,87,5,2]]
+.forEach(([name,gender,city,m10,m12,c,s],i)=>{const email=i?name.split(" ")[0].toLowerCase()+"@example.com":"priya@example.com";
+students.push({name,email,phone:"98765"+(43210+i),dob:"2008-0"+(i+1)+"-15",gender,city,m10,m12});
+apps.push({id:"APP"+(1001+i),email,name,course:COURSES[c],date:"2026-12-"+String(5+i*2).padStart(2,"0"),status:STATUS[s],comment:"",docs:Object.fromEntries((s?DOCS:DOCS.slice(0,3)).map(d=>[d,d.split(" ")[0]+".pdf"]))})});
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stu=e=>students.find(s=>s.email===e);
+const score=a=>{const s=stu(a.email);return +(s.m12*.7+s.m10*.3).toFixed(2)};
+const mine=()=>user.role==="admin"?apps:apps.filter(a=>a.email===user.email);
+const opts=(list,v,all)=>(all?`<option value="">${all}</option>`:"")+list.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("");
+const tag=s=>`<span class="tag ${s}">${s}</span>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.t);t.t=setTimeout(()=>t.style.display="none",3000)}
+function mail(to,msg){mails.unshift({to,msg});toast("Email (simulated) sent to "+to)}
+function setStatus(a,s){a.status=s;mail(a.email,a.id+" status: "+s)}
+function go(p,id){page=p;if(id)sel=id;render();scrollTo(0,0)}
+function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"}
+
+const NAV={admin:[["dash","📊 Dashboard"],["reg","👤 Student registration"],["form","📝 Application form"],["list","📋 Applications"],["upload","📁 Documents"],["merit","🏆 Merit list"],["confirm","🎓 Admission"],["reports","📈 Reports"]],
+student:[["dash","📊 Dashboard"],["reg","👤 My details"],["form","📝 Apply"],["list","📋 My applications"],["upload","📁 Documents"],["confirm","🎓 Admission letter"]]};
+
+function table(rows){return rows.length?`<div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Course</th><th>Date</th><th>Status</th><th></th></tr>${rows.map(a=>`<tr><td>${a.id}</td><td>${esc(a.name)}</td><td>${esc(a.course)}</td><td>${a.date}</td><td>${tag(a.status)}</td><td><button class="alt" onclick="go('detail','${a.id}')">View</button></td></tr>`).join("")}</table></div>`:"<p>No applications found. Submit one from the application form, or clear the filters.</p>"}
+function bars(obj){const max=Math.max(1,...Object.values(obj));return Object.entries(obj).map(([k,n])=>`<div>${esc(k)}: <b>${n}</b></div><div class="bar" style="width:${n/max*100}%"></div>`).join("")}
+const count=(list,fn)=>list.reduce((o,x)=>(o[fn(x)]=(o[fn(x)]||0)+1,o),{});
+
+const V={
+dash(){const m=mine();return `<h1>Welcome, ${esc(user.name)}</h1><div class="card"><h2>Admission pipeline</h2><div class="pipe">${STATUS.map(s=>{const n=m.filter(a=>a.status===s).length;return `<div class="${user.role==="student"&&n?"hit":""}"><b>${n}</b>${s}</div>`}).join("")}</div></div>
+${user.role==="admin"?`<div class="grid"><div class="card"><h2>Overview</h2><p>${students.length} registered students</p><p>${apps.length} applications</p><p>${apps.filter(a=>a.status==="Admitted").length} admitted</p></div><div class="card"><h2>Course demand</h2>${bars(count(apps,a=>a.course))}</div></div>`:""}
+<div class="card"><h2>Recent applications</h2>${table(m.slice(-5).reverse())}</div>
+<div class="card"><h2>Email notifications</h2>${mails.filter(x=>user.role==="admin"||x.to===user.email).slice(0,5).map(x=>`<p>${esc(x.to)}: ${esc(x.msg)}</p>`).join("")||"<p>No emails yet.</p>"}</div>`},
+
+reg(){const s=user.role==="student"?stu(user.email)||{name:user.name,email:user.email}:{};const f=(k,l,t="text",x="")=>`<label>${l}<input name="${k}" type="${t}" value="${esc(s[k])}" required ${x}></label>`;
+return `<h1>Student registration</h1><form class="card" data-fn="saveStudent" onsubmit="return false"><div class="grid">${f("name","Full name")}${f("email","Email","email",user.role==="student"?"readonly":"")}${f("phone","Mobile number","tel",'pattern="[0-9]{10}"')}${f("dob","Date of birth","date")}<label>Gender<select name="gender">${opts(["Female","Male","Other"],s.gender)}</select></label>${f("city","City")}${f("m10","10th percentage","number",'min="0" max="100" step="0.01"')}${f("m12","12th percentage","number",'min="0" max="100" step="0.01"')}</div><div class="row"><button type="button" onclick="send(this)">Save details</button></div></form>`},
+
+form(){const who=user.role==="student"?[stu(user.email)].filter(Boolean):students;
+if(!who.length)return `<h1>Application form</h1><div class="card"><p>Save your details first.</p><div class="row"><button onclick="go('reg')">Add my details</button></div></div>`;
+if(!who.some(s=>s.email===draft.email))draft.email=who[0].email;draft.course||=COURSES[0];
+const body=[`<label>Applicant<select name="email">${who.map(s=>`<option value="${esc(s.email)}" ${s.email===draft.email?"selected":""}>${esc(s.name)} (${esc(s.email)})</option>`).join("")}</select></label>`,
+`<div class="grid"><label>Course<select name="course">${opts(COURSES,draft.course)}</select></label><label>Board<select name="board">${opts(["State Board","CBSE","ICSE","University"],draft.board)}</select></label></div><label>Why this course?<textarea name="why" rows="3" required>${esc(draft.why)}</textarea></label>`,
+`<p><b>Applicant:</b> ${esc(stu(draft.email).name)}</p><p><b>Course:</b> ${esc(draft.course)}</p><p><b>Board:</b> ${esc(draft.board)}</p><p><b>Reason:</b> ${esc(draft.why)}</p>`];
+return `<h1>Application form</h1><form class="card" data-fn="nextStep" onsubmit="return false"><div class="steps">${["Applicant","Course","Review"].map((t,i)=>`<span class="${i<=step?"on":""}">${t}</span>`).join("")}</div>${body[step]}<div class="row">${step?`<button type="button" class="alt" onclick="step--;render()">Back</button>`:""}<button type="button" onclick="send(this)">${step<2?"Continue":"Submit application"}</button></div></form>`},
+
+list(){return `<h1>Applications</h1><div class="card"><div class="row" style="margin:0 0 12px"><input id="q" placeholder="Search name or ID" value="${esc(filt.q)}" oninput="filt.q=this.value;results()"><select aria-label="Status" onchange="filt.status=this.value;results()">${opts(STATUS,filt.status,"All statuses")}</select><select aria-label="Course" onchange="filt.course=this.value;results()">${opts(COURSES,filt.course,"All courses")}</select><input type="date" aria-label="Date" value="${filt.date}" onchange="filt.date=this.value;results()"></div><div id="res">${table(filtered())}</div></div>`},
+
+detail(){const a=mine().find(x=>x.id===sel);if(!a)return V.list();const s=stu(a.email);
+return `<h1>${esc(a.name)} (${a.id})</h1>${thumb(a,DOCS[0])}<div class="card"><p>${tag(a.status)}</p><p>${esc(a.course)}, applied ${a.date}</p><p>${esc(s.email)}, ${esc(s.phone)}</p><p>DOB ${esc(s.dob)}, ${esc(s.gender)}, ${esc(s.city)}</p><p>10th: ${esc(s.m10)}% and 12th: ${esc(s.m12)}%. Merit score: <b>${score(a)}</b></p>${a.why?`<p>Reason: ${esc(a.why)}</p>`:""}${a.comment?`<p>Reviewer comment: ${esc(a.comment)}</p>`:""}</div>
+<div class="card"><h2>Documents</h2>${DOCS.map(d=>`<p>${a.docs[d]?"✅":"⬜"} ${d} ${esc(a.docs[d]||"(missing)")} ${a.files?.[d]?`<a href="${esc(a.files[d])}" download="${esc(a.docs[d])}" style="color:var(--pt)">Download</a>`:""}</p>${thumb(a,d)}`).join("")}</div>
+${user.role==="admin"&&a.status!=="Admitted"?`<div class="card"><h2>Review application</h2><label>Comment<textarea id="cm" rows="3">${esc(a.comment)}</textarea></label><div class="row"><button class="alt" onclick="review('Under Review')">Mark under review</button><button onclick="review('Shortlisted')">Approve</button><button class="bad" onclick="review('Rejected')">Reject</button></div></div>`:""}`},
+
+upload(){const m=mine();if(!m.length)return `<h1>Documents</h1><div class="card">Submit an application first.</div>`;const a=m.find(x=>x.id===sel)||m[0];sel=a.id;
+return `<h1>Document upload</h1><div class="card"><label>Application<select onchange="sel=this.value.split(' ')[0];render()">${m.map(x=>`<option ${x===a?"selected":""}>${x.id} ${esc(x.name)}</option>`).join("")}</select></label><p>Choose a photo from your phone or take one. Certificates can also be PDFs up to 500 KB.</p></div><div class="grid">${DOCS.map((d,i)=>`<div class="card"><label>${d}<input type="file" accept="${i<2?"image/*":"image/*,.pdf"}" onchange="upload(${i},this)"></label><p>${a.docs[d]?"✅ "+esc(a.docs[d]):"Not uploaded"}</p>${thumb(a,d)}</div>`).join("")}</div>`},
+
+merit(){const list=apps.filter(a=>a.course===merit.course&&["Shortlisted","Merit List","Admitted"].includes(a.status)&&score(a)>=merit.min).sort((a,b)=>score(b)-score(a));
+return `<h1>Merit list</h1><div class="card"><div class="grid"><label>Course<select onchange="merit.course=this.value;render()">${opts(COURSES,merit.course)}</select></label><label>Seats<input type="number" min="1" value="${merit.seats}" onchange="merit.seats=Math.max(1,+this.value||1);render()"></label><label>Cut-off score<input type="number" min="0" max="100" value="${merit.min}" onchange="merit.min=+this.value;render()"></label></div><p>Score = 70% of 12th + 30% of 10th. Only approved applications are ranked.</p></div>
+<div class="card">${list.length?`<div class="scroll"><table><tr><th>Rank</th><th>Name</th><th>Score</th><th>Result</th></tr>${list.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name)}</td><td>${score(a)}</td><td>${i<merit.seats?"Selected":"Waiting"}</td></tr>`).join("")}</table></div><div class="row"><button onclick="publish()">Publish merit list</button></div>`:"<p>No approved applications meet the cut-off for this course.</p>"}</div>`},
+
+confirm(){const m=mine().filter(a=>["Merit List","Admitted"].includes(a.status));
+return `<h1 class="noprint">Admission confirmation</h1>${m.length?m.map(a=>a.status==="Admitted"&&sel===a.id?`<div class="card letter"><h2>Admission letter</h2><p>Ref: ${a.id}/2027</p><p>Dear ${esc(a.name)},</p><p>We are pleased to confirm your admission to <b>${esc(a.course)}</b> for the academic year 2027–28. Please bring your original certificates to the admission office.</p><p>Admissions Office, AdmitPro College</p><div class="row noprint"><button onclick="print()">Print or save as PDF</button></div></div>`:`<div class="card noprint"><b>${esc(a.name)}</b>, ${esc(a.course)} ${tag(a.status)}<div class="row">${a.status==="Admitted"?`<button onclick="go('confirm','${a.id}')">Show letter</button>`:user.role==="admin"?`<button onclick="admit('${a.id}')">Confirm admission</button>`:"<p>Waiting for the college to confirm.</p>"}</div></div>`).join(""):`<div class="card">No one is ready yet. Publish a merit list first.</div>`}`},
+
+reports(){return `<h1>Reports</h1><div class="row noprint" style="margin:0 0 16px"><button onclick="csv()">Export CSV</button><button class="alt" onclick="print()">Print or save as PDF</button></div><div class="grid">${[["By course",a=>a.course],["By status",a=>a.status],["By gender",a=>stu(a.email).gender],["By city",a=>stu(a.email).city]].map(([t,f])=>`<div class="card"><h2>${t}</h2>${bars(count(apps,f))}</div>`).join("")}</div>`}
+};
+
+function filtered(){const q=filt.q.toLowerCase();return mine().filter(a=>(a.name+" "+a.id).toLowerCase().includes(q)&&(!filt.status||a.status===filt.status)&&(!filt.course||a.course===filt.course)&&(!filt.date||a.date===filt.date))}
+function results(){$("#res").innerHTML=table(filtered())}
+function saveStudent(form){const d=Object.fromEntries(new FormData(form));d.email=d.email.trim().toLowerCase();const old=stu(d.email);
+if(old&&user.role==="admin")return toast("This email is already registered.");
+old?Object.assign(old,d):students.push(d);apps.filter(a=>a.email===d.email).forEach(a=>a.name=d.name);draft={email:d.email};step=0;toast("Details saved");go("form")}
+function nextStep(form){Object.assign(draft,Object.fromEntries(new FormData(form)));
+if(step<2){step++;return render()}
+if(apps.some(a=>a.email===draft.email&&a.course===draft.course))return toast("An application for this course already exists.");
+const d=new Date(),id="APP"+(1001+apps.length);apps.push({...draft,id,name:stu(draft.email).name,date:new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),status:"Submitted",comment:"",docs:{}});
+mail(draft.email,id+" submitted");draft={};step=0;go("upload",id)}
+function upload(i,el){const f=el.files[0];if(!f)return;const a=apps.find(a=>a.id===sel),d=DOCS[i];
+const keep=(name,data)=>{a.docs[d]=name;(a.files||={})[d]=data;toast(d+" uploaded");render()};
+if(/^image\//.test(f.type)){const img=new Image(),rd=new FileReader();
+img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);keep(f.name.replace(/\.\w+$/,"")+".jpg",c.toDataURL("image/jpeg",.75))};
+img.onerror=()=>toast("This photo format cannot be opened. Choose a JPG or PNG.");rd.onload=()=>img.src=rd.result;rd.onerror=()=>toast("The photo could not be read. Choose it again from your gallery.");rd.readAsDataURL(f)}
+else{if(!/\.pdf$/i.test(f.name)||f.size>5e5)return toast("Choose a photo, or a PDF under 500 KB.");const r=new FileReader();r.onload=()=>keep(f.name,r.result);r.readAsDataURL(f)}}
+const thumb=(a,d)=>a.files?.[d]?.startsWith("data:image/")?`<img src="${esc(a.files[d])}" alt="${d}" class="thumb">`:"";
+function review(s){const a=apps.find(x=>x.id===sel),c=$("#cm").value.trim();if(s==="Rejected"&&!c)return toast("Add a comment explaining the rejection.");if(s==="Shortlisted"&&DOCS.some(d=>!a.docs[d]))return toast("All 6 documents are needed before approval.");a.comment=c;setStatus(a,s);render()}
+function publish(){apps.filter(a=>a.course===merit.course&&["Shortlisted","Merit List"].includes(a.status)&&score(a)>=merit.min).sort((a,b)=>score(b)-score(a)).forEach((a,i)=>{const free=merit.seats-apps.filter(x=>x.course===merit.course&&x.status==="Admitted").length;const s=i<free?"Merit List":"Shortlisted";if(a.status!==s)setStatus(a,s)});render();toast("Merit list published")}
+function admit(id){setStatus(apps.find(a=>a.id===id),"Admitted");go("confirm",id)}
+function csv(){const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+const rows=[["ID","Name","Email","Course","Date","Status","Score"],...apps.map(a=>[a.id,a.name,a.email,a.course,a.date,a.status,score(a)])];
+const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"}));l.download="admissions.csv";l.click()}
+function auth(form){const d=Object.fromEntries(new FormData(form)),email=d.email.trim().toLowerCase(),found=users.find(u=>u.email===email);
+if(authMode==="login"){if(!found||found.pass!==d.pass)return toast("Email or password is wrong.");user=found}
+else{if(found||stu(email))return toast("This email is already registered.");user={name:d.name,email,pass:d.pass,role:"student"};users.push(user)}
+step=0;draft={};sel=null;filt={q:"",status:"",course:"",date:""};go("dash")}
+function send(b){const f=b.form;if(f.reportValidity())window[f.dataset.fn](f)}
+function demo(i){user=users[i];step=0;draft={};sel=null;go("dash")}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){const b=e.target.form?.querySelector("[onclick='send(this)']");if(b){e.preventDefault();send(b)}}});
+const KEY="admitpro";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({users,students,apps,mails,me:user&&user.email}))}catch(e){if(e.name==="QuotaExceededError")toast("Browser storage is full. This change will be lost on refresh.")}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return;[[users,d.users],[students,d.students],[apps,d.apps],[mails,d.mails]].forEach(([a,n])=>a.splice(0,a.length,...n));user=users.find(u=>u.email===d.me)||null;if(user)page="dash"}catch(e){}}
+function render(){save();
+if(!user){const r=authMode==="register";$("#root").innerHTML=`<div class="auth"><div class="brand">🎯 AdmitPro</div><form class="card" data-fn="auth" onsubmit="return false"><h1>${r?"Create account":"Log in"}</h1>${r?'<label>Name<input name="name" required></label>':""}<label>Email<input name="email" type="email" required></label><label>Password<input name="pass" type="password" minlength="6" required></label><button type="button" onclick="send(this)">${r?"Create account":"Log in"}</button><button type="button" class="alt" onclick="authMode='${r?"login":"register"}';render()">${r?"I have an account":"Register as a student"}</button></form><div class="row"><button onclick="demo(0)">Try as admin</button><button onclick="demo(1)">Try as student</button></div><p>Demo admin: admin@admitpro.in / admin123<br>Demo student: priya@example.com / student123</p></div>`;return}
+$("#root").innerHTML=`<div class="app"><aside id="side"><div class="brand">🎯 AdmitPro</div><nav>${NAV[user.role].map(([k,t])=>`<button class="${page===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("")}</nav></aside><div style="min-width:0"><header><button id="menu" class="alt" aria-label="Menu" onclick="side.classList.toggle('open')">☰</button><span>${user.role==="admin"?"Admin":"Student"} portal</span><span><button class="alt" aria-label="Dark mode" onclick="theme()">🌓</button> <button class="alt" onclick="user=null;authMode='login';render()">Log out</button></span></header><main>${V[page]()}</main></div></div>`}
+load();render();
+</script>
+</body>
+</html>
